@@ -1,0 +1,544 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Fraunces;
+  src: url(/fonts/Fraunces_400Regular.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(/fonts/Fraunces_400Regular_Italic.woff2);
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter_400Regular.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter_700Bold.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --cream: #f7f1ea;
+  --green: #3a5f58;
+  --rust: #a64b30;
+  --clay: #ca7453;
+  --red: #8e2430;
+  --rule: #dcd2c5;
+  --gutter: clamp(22px, 6vw, 92px);
+  --serif: Fraunces, Georgia, serif;
+  background: var(--cream);
+  color: var(--green);
+  font:
+    16px/1.5 Inter,
+    sans-serif;
+}
+svg {
+  flex-shrink: 0;
+}
+button,
+a,
+input[type="checkbox"] {
+  cursor: pointer;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+.skip {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  transform: translateY(-180%);
+  z-index: 30;
+  background: var(--cream);
+  padding: 10px;
+}
+.skip:focus {
+  transform: none;
+}
+.mast {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  height: 76px;
+  flex: none;
+}
+.brand,
+h1,
+h2,
+.number {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.brand {
+  font-size: clamp(21px, 5vw, 31px);
+  line-height: 44px;
+}
+.mast nav {
+  gap: clamp(18px, 4vw, 39px);
+  font-size: 14px;
+}
+.mast nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  position: relative;
+}
+.mast nav .home-link {
+  display: none;
+}
+.mast nav a[aria-current],
+.switch button[aria-pressed="true"] {
+  color: var(--rust);
+}
+.mast nav a[aria-current]:after,
+.switch button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 5px;
+  height: 2px;
+  background: var(--clay);
+}
+.landing {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.hero {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+.mezze {
+  width: min(100%, 541px);
+  height: auto;
+}
+.welcome {
+  text-align: center;
+  padding: clamp(30px, 6.5svh, 60px) 0 32px;
+}
+.place {
+  font-size: 14px;
+  gap: 13px;
+}
+h1 {
+  font-size: clamp(36px, 11.4vw, 58px);
+  line-height: 1.1;
+  margin: 25px 0 clamp(25px, 4.5svh, 38px);
+  letter-spacing: -0.057em;
+}
+em {
+  color: var(--rust);
+  letter-spacing: -0.045em;
+}
+.actions {
+  gap: clamp(22px, 7.5vw, 39px);
+}
+.action,
+.number {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.action {
+  font-weight: 700;
+  font-size: 14px;
+}
+.primary {
+  background: var(--green);
+  color: var(--cream);
+  padding-inline: 22px;
+  min-height: 49px;
+  border-radius: 4px;
+  gap: 16px;
+}
+.shore {
+  overflow: hidden;
+  direction: ltr;
+  margin-block-start: auto;
+  width: 100%;
+}
+.coast {
+  width: 118%;
+  margin-left: -10%;
+  height: auto;
+  display: block;
+}
+.wide {
+  display: none;
+}
+.story,
+.features,
+.breakfast,
+.visit {
+  text-align: center;
+}
+.story {
+  background: var(--green);
+  color: var(--cream);
+  padding: clamp(68px, 9vw, 98px) 28px;
+}
+h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.12;
+}
+.story em {
+  color: inherit;
+}
+.story p,
+.breakfast p {
+  line-height: 1.75;
+  max-width: 570px;
+  margin: 26px auto 0;
+  font-size: clamp(15px, 2vw, 18px);
+}
+.spread > section {
+  padding: clamp(58px, 8vw, 94px) var(--gutter);
+}
+.features h2 {
+  margin-bottom: 25px;
+}
+.features a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: start;
+  padding: 21px 0;
+  max-width: 480px;
+  margin: auto;
+}
+.features a + a {
+  border-top: 1px solid var(--rule);
+}
+.breakfast {
+  background: #ecdfcf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.breakfast p {
+  max-width: 420px;
+  color: #323c35;
+  margin-block: 36px;
+}
+.foot {
+  flex-direction: column;
+  gap: 24px;
+  padding: 60px 24px;
+}
+.logo {
+  border-radius: 50%;
+}
+.visit h1 {
+  margin: 0;
+  padding: 45px 0 57px;
+}
+.visit em {
+  display: block;
+}
+.address {
+  background: var(--green);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: max(427px, calc(100svh - 178px - 59vw));
+  gap: 34px;
+  padding: 42px 16px;
+  font-size: 14px;
+}
+.address h2,
+.number {
+  font-size: 24px;
+  margin: 6px 0;
+  letter-spacing: -0.03em;
+}
+.address p:first-child {
+  color: #f5c9b5;
+}
+.address h2:first-child {
+  font-size: 28px;
+}
+.address .action {
+  font-weight: 400;
+  margin-top: 6px;
+}
+.address :focus-visible {
+  outline-color: var(--cream);
+}
+.visit iframe {
+  width: 100%;
+  height: clamp(310px, 50vh, 540px);
+  border: 0;
+}
+.intro-logo {
+  display: none;
+}
+@media (min-width: 720px) {
+  .mast {
+    height: clamp(92px, 9.2vw, 114px);
+  }
+  .mast nav .home-link {
+    display: flex;
+  }
+  .mast nav {
+    font-size: 17px;
+  }
+  .small {
+    display: none;
+  }
+  .wide {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  .foot {
+    flex-direction: row;
+    gap: 56px;
+  }
+  .visit em {
+    display: inline;
+  }
+  .visit h1 {
+    padding: clamp(65px, 8.5vw, 110px) 16px clamp(68px, 7.4vw, 100px);
+  }
+  .address {
+    flex-direction: row;
+    min-height: 300px;
+    padding: 60px 4vw;
+    gap: 0;
+  }
+  .address > div {
+    flex: 1;
+  }
+  .address h2,
+  .number {
+    font-size: clamp(21px, 2.3vw, 30px);
+  }
+  .address h2:first-child {
+    font-size: clamp(24px, 2.55vw, 32px);
+  }
+  .action,
+  .place {
+    font-size: 16px;
+  }
+  .primary {
+    padding-inline: 29px;
+    min-height: 56px;
+  }
+}
+@media (min-width: 900px) {
+  .hero {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1480px;
+    margin: auto;
+    padding: 48px var(--gutter);
+  }
+  .welcome {
+    padding: 0;
+  }
+  h1 {
+    font-size: clamp(46px, 5.23vw, 76px);
+    margin: 33px 0 52px;
+  }
+  .mezze {
+    width: 47.5%;
+    max-width: 541px;
+  }
+  .landing .shore {
+    margin-top: 0;
+  }
+}
+@media (hover: hover) {
+  a,
+  button {
+    transition:
+      color 0.22s,
+      background-color 0.22s,
+      transform 0.25s;
+  }
+  .action:hover,
+  .features a:hover {
+    transform: translateY(-2px);
+  }
+  .primary:hover {
+    background: #304f49;
+  }
+  .mast a:hover,
+  .features a:hover {
+    color: var(--rust);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sunrise] .landing .intro-logo {
+    display: block;
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    width: clamp(115px, 36vw, 160px);
+    pointer-events: none;
+    animation: signature 1.6s both;
+  }
+  [data-sunrise] .landing :is(.mast, .hero) {
+    animation: arrive 0.5s 1.1s both;
+  }
+  [data-sunrise] .landing .shore {
+    animation: settle 1.6s both;
+  }
+  [data-sunrise] .coast {
+    animation: water 0.32s both;
+  }
+  [data-sunrise] .sun {
+    animation: sunrise 0.48s 0.27s cubic-bezier(0.24, 0.65, 0.35, 1) both;
+  }
+  [data-sunrise] .gull {
+    animation: birds 0.62s 0.3s both;
+  }
+  [data-sunrise] .glint {
+    animation: reflection 0.7s 0.44s both;
+  }
+  [data-sunrise] .boat {
+    animation: sail 1.5s 0.1s both;
+    --drift: -15px;
+  }
+  [data-sunrise] .far {
+    --drift: 12px;
+    animation-duration: 1.2s;
+  }
+  @keyframes signature {
+    0%,
+    41% {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 6px));
+    }
+    57%,
+    69% {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    84%,
+    100% {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% - 4px));
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes settle {
+    0%,
+    66% {
+      transform: translateY(-13svh);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes water {
+    from {
+      opacity: 0;
+      clip-path: inset(0 42% 0 42%);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+  @keyframes sunrise {
+    from {
+      transform: translateY(77px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes reflection {
+    from {
+      opacity: 0;
+      transform: translateX(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes birds {
+    from {
+      opacity: 0;
+      transform: translate(-11px, 5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sail {
+    from {
+      transform: translateX(var(--drift));
+    }
+    50% {
+      transform: translate(calc(var(--drift) * 0.42), -2px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.coast {
+  position: relative;
+  isolation: isolate;
+}
+.coast svg {
+  width: 100%;
+  height: auto;
+}
+.coast .sky {
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  clip-path: inset(0 0 32% 0);
+}
+.quay {
+  background: center/100% 100% no-repeat url("/small.svg");
+}
+@media (min-width: 720px) {
+  .quay {
+    background-image: url("/wide.svg");
+  }
+}

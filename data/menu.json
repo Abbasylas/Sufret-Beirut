@@ -1,0 +1,1207 @@
+{
+ "source": "https://menu.omegasoftware.ca/sufretbeirut",
+ "captured": "2026-12-22",
+ "exchange_rate": "1 USD = 90,000 LL",
+ "menu": [
+  {
+   "group": "Food",
+   "sections": [
+    {
+     "name": "ARMASHET",
+     "items": [
+      {
+       "name": "TERMOS",
+       "price_usd": 3.5,
+       "description": "Salted lupine beans",
+       "allergens": [
+        "Lupin"
+       ]
+      },
+      {
+       "name": "JAZAR",
+       "price_usd": 3.0,
+       "description": "Carrot, cumin, lemon juice, salt",
+       "allergens": []
+      },
+      {
+       "name": "SHMANDAR",
+       "price_usd": 4.0,
+       "description": "Beetroot, cumin, lemon juice",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "SALADS",
+     "items": [
+      {
+       "name": "TABBOULEH",
+       "price_usd": 7.5,
+       "description": "Parsley, tomatoes, bulgur, onions, olive oil, lemon juice",
+       "allergens": [
+        "Gluten"
+       ]
+      },
+      {
+       "name": "FATTOUSH",
+       "price_usd": 7.5,
+       "description": "Rocca, purslane, thyme, lettuce, cucumber, tomatoes, radish, sumac, pomegranate molasses, olive oil, lemon juice, toasted bread",
+       "allergens": [
+        "Gluten"
+       ]
+      },
+      {
+       "name": "HALLOUMI",
+       "price_usd": 9.0,
+       "description": "Grilled halloumi, purslane, thyme, rocca, spring onion, radish, orange, almonds, black seeds, special dressing",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "BEETROOT & FETA",
+       "price_usd": 8.0,
+       "description": "Feta, beetroot, purslane, thyme, mint, spring onion, cashews, black seeds, beetroot dressing",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "QUINOA & POMEGRANATE",
+       "price_usd": 12.0,
+       "description": "Quinoa mix, parsley, cucumber, radish, apple, pomegranate, special dressing",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "COLD MEZZE",
+     "items": [
+      {
+       "name": "HUMMUS",
+       "price_usd": 5.5,
+       "description": "Chickpeas, tahini, lemon juice, olive oil",
+       "allergens": [
+        "Sesame Seeds"
+       ]
+      },
+      {
+       "name": "BABA GHANOUJ",
+       "price_usd": 5.5,
+       "description": "Roasted eggplant, tahini, lemon juice, olive oil, pomegranate",
+       "allergens": [
+        "Sesame Seeds"
+       ]
+      },
+      {
+       "name": "MUHAMMARA",
+       "price_usd": 7.5,
+       "description": "Walnuts, red bell pepper, chili paste, pomegranate molasses, bread crumbs",
+       "allergens": [
+        "Nuts",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "LABNEH WITH HERBS",
+       "price_usd": 7.0,
+       "description": "Labneh, onion, thyme, mint, oregano, walnut, olive oil",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "WARAK ENAB",
+       "price_usd": 8.0,
+       "description": "Vine leaves, rice, tomatoes, parsley, pomegranate, mint, pomegranate molasses",
+       "allergens": []
+      },
+      {
+       "name": "HINDBEH",
+       "price_usd": 7.0,
+       "description": "Hindbeh, onions, garlic, chili flakes, olive oil, lemon",
+       "allergens": []
+      },
+      {
+       "name": "SHANKLISH",
+       "price_usd": 9.0,
+       "description": "Shanklish, green bell pepper, mint, pomegranate, onions, rocca, thyme, purslane, radish, olive oil",
+       "allergens": [
+        "Milk"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FATTEH",
+     "items": [
+      {
+       "name": "FATTET HUMMUS",
+       "price_usd": 8.5,
+       "description": "Chickpeas, yogurt, garlic, toasted bread, dried mint, cumin, almonds, butter",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "FATTET EGGPLANT WITH MEAT",
+       "price_usd": 11.0,
+       "description": "Eggplant, meat, chickpeas, yogurt, garlic, onions, tomatoes, toasted bread, cumin, pomegranate, almonds, butter",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "FATTET CHICKEN",
+       "price_usd": 10.0,
+       "description": "Chicken, chickpeas, yogurt, garlic, toasted bread, cumin, almonds, butter",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "HOT MEZZE",
+     "items": [
+      {
+       "name": "FRIES",
+       "price_usd": 5.0,
+       "description": "Crispy french fries",
+       "allergens": []
+      },
+      {
+       "name": "SPICY POTATOES",
+       "price_usd": 6.0,
+       "description": "Potatoes, coriander, garlic, butter, chili",
+       "allergens": [
+        "Milk"
+       ]
+      },
+      {
+       "name": "ARAYES KAFTA",
+       "price_usd": 14.0,
+       "description": "Kafta, pita, onions, tomatoes, parsley, yogurt",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "TRADITIONAL KIBBEH (5 PIECES)",
+       "price_usd": 12.0,
+       "description": "Fried kibbeh, pomegranate, tarator, pomegranate molasses",
+       "allergens": [
+        "Nuts",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "MOUAJANET (6 PIECES)",
+       "price_usd": 10.0,
+       "description": "Spinach fatayer, meat sambousik, cheese rolls",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "MAKANEK",
+       "price_usd": 12.0,
+       "description": "Makanek, cherry tomatoes, pomegranate molasses, lemon juice, pomegranate, parsley",
+       "allergens": [
+        "Milk"
+       ]
+      },
+      {
+       "name": "GRILLED SUJUK",
+       "price_usd": 12.0,
+       "description": "Grilled sujuk, garlic, onions, tomato sauce",
+       "allergens": []
+      },
+      {
+       "name": "FRIED CAULIFLOWER WITH TAHINI",
+       "price_usd": 7.0,
+       "description": "Fried cauliflower, tarator, garlic, coriander, lemon juice, butter",
+       "allergens": [
+        "Sesame Seeds"
+       ]
+      },
+      {
+       "name": "FRIED CALAMARI AND SHRIMP",
+       "price_usd": 16.0,
+       "description": "Fried shrimp, Fried calamari, tartar sauce, lemon",
+       "allergens": [
+        "Eggs",
+        "Shellfish",
+        "Soy",
+        "Mustard",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "BIZRI",
+       "price_usd": 14.0,
+       "description": "Deep-fried bizri, tarator, toasted pita bread, lemon",
+       "allergens": [
+        "Fish",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "GRILL & PLATTERS",
+     "items": [
+      {
+       "name": "SHISH TAOUK",
+       "price_usd": 18.0,
+       "description": "Grilled taouk skewers, baked potatoes, garlic paste, pickles",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "BEEF SKEWERS",
+       "price_usd": 24.0,
+       "description": "Grilled Brazilian fillet skewers, grilled vegetables, biwaz",
+       "allergens": [
+        "Gluten"
+       ]
+      },
+      {
+       "name": "KAFTA",
+       "price_usd": 20.0,
+       "description": "Grilled kafta skewers, grilled vegetables, biwaz",
+       "allergens": [
+        "Gluten"
+       ]
+      },
+      {
+       "name": "MIXED GRILL",
+       "price_usd": 27.0,
+       "description": "Grilled Brazilian beef fillet, kafta, taouk, grilled vegetables, biwaz, garlic paste",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "KIBBEH ARNABIEH",
+       "price_usd": 16.0,
+       "description": "Fried kibbeh, tahini, citrus juice, onions, garlic, coriander, almonds, rice pilaf",
+       "allergens": [
+        "Eggs",
+        "Nuts",
+        "Milk",
+        "Soy",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "LAMB CHOPS WITH FREEKEH",
+       "price_usd": 20.0,
+       "description": "Braised lamb chops, freekeh, onions, demiglace sauce, almonds",
+       "allergens": [
+        "Eggs",
+        "Nuts",
+        "Milk",
+        "Soy",
+        "Gluten"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "DESSERTS",
+     "items": [
+      {
+       "name": "KNEFEH",
+       "price_usd": 10.0,
+       "description": "Knefeh, akkawi cheese, sugar syrup, pistachios",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "HALAWET EL JIBN",
+       "price_usd": 10.0,
+       "description": "Sweet cheese dough, ashta, pistachios, syrup",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "OSMALIYEH WITH ASHTA",
+       "price_usd": 9.0,
+       "description": "Osmaliyeh, ashta, pistachios, syrup",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "MHALABIA",
+       "price_usd": 8.0,
+       "description": "Milk, starch, sugar, pistachios, syrup",
+       "allergens": []
+      },
+      {
+       "name": "RIZ BI HALIB",
+       "price_usd": 8.0,
+       "description": "Rice, milk, sugar, condensed milk, pistachios",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "CHOCOLATE CUSTARD",
+       "price_usd": 7.0,
+       "description": "Chocolate, milk, shredded dark chocolate",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Soy",
+        "Gluten"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ARABIC ICE CREAM",
+     "items": [
+      {
+       "name": "PISTACHIO",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "ASHTA",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "CHOCOLATE ICE-CREAM",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
+      },
+      {
+       "name": "STRAWBERRY",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": [
+        "Nuts"
+       ]
+      },
+      {
+       "name": "LEMON SORBET",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "SUFRET WLEDNA",
+     "items": [
+      {
+       "name": "CHICKEN STRIPS",
+       "price_usd": 8.0,
+       "description": "Fried chicken strips, french fries, cocktail sauce",
+       "allergens": [
+        "Eggs",
+        "Soy",
+        "Mustard",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "TAOUK SANDWICH",
+       "price_usd": 8.0,
+       "description": "Taouk, garlic paste, pickles, fries",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "PASTA WITH YOGURT",
+       "price_usd": 6.0,
+       "description": "Spaghetti, yogurt, garlic, mint",
+       "allergens": [
+        "Milk",
+        "Soy",
+        "Mustard",
+        "Gluten"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BREAKFAST",
+     "items": [
+      {
+       "name": "LEBANESE BREAKFAST TRAY (FOR TWO PERSONS)",
+       "price_usd": 24.0,
+       "description": "Mini manakish zaatar, akkawi, foul moudamas, mousabaha, eggs, cheese, labneh, vegetable platter. Includes a choice of two coffees, or two teas, or two fresh juices.",
+       "allergens": []
+      },
+      {
+       "name": "EGGS",
+       "price_usd": 5.0,
+       "description": "Fried, scrambled, plain omelet",
+       "allergens": [
+        "Eggs"
+       ]
+      },
+      {
+       "name": "SHAKSHOUKA",
+       "price_usd": 5.5,
+       "description": "Eggs, bell pepper, onions, tomatoes, olive oil, butter, parsley",
+       "allergens": [
+        "Eggs"
+       ]
+      },
+      {
+       "name": "EGGS WITH AWARMA",
+       "price_usd": 7.0,
+       "description": "Awarma, eggs, olive oil, butter, mint",
+       "allergens": [
+        "Eggs",
+        "Milk"
+       ]
+      },
+      {
+       "name": "EGGS WITH SUJUK",
+       "price_usd": 7.0,
+       "description": "Soujouk, eggs, butter, mint",
+       "allergens": [
+        "Eggs",
+        "Milk"
+       ]
+      },
+      {
+       "name": "FOUL MOUDAMAS",
+       "price_usd": 5.0,
+       "description": "Foul, chickpeas, garlic, lemon juice, olive oil, parsley, cumin, served with vegetables",
+       "allergens": []
+      },
+      {
+       "name": "BALILA",
+       "price_usd": 5.0,
+       "description": "Chickpeas, olive oil, lemon juice, cumin, paprika, served with vegetables",
+       "allergens": []
+      },
+      {
+       "name": "MOUSABAHA",
+       "price_usd": 6.0,
+       "description": "Chickpeas, garlic, traditional hommus, olive oil, lemon juice, served with vegetables",
+       "allergens": [
+        "Sesame Seeds"
+       ]
+      },
+      {
+       "name": "HUMMUS FATTEH",
+       "price_usd": 8.5,
+       "description": "Chickpeas, yogurt, garlic, toasted bread, dried mint, cumin, almonds, butter",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "SHANKLISH",
+       "price_usd": 9.0,
+       "description": "Shanklish, green bell pepper, mint, pomegranate, onions, rocca, thyme, purslane, radish, olive oil",
+       "allergens": [
+        "Milk"
+       ]
+      },
+      {
+       "name": "TRADITIONAL LABNEH",
+       "price_usd": 6.5,
+       "description": "Labneh, mint, olives, olive oil",
+       "allergens": [
+        "Milk"
+       ]
+      },
+      {
+       "name": "MIX CHEESE",
+       "price_usd": 7.0,
+       "description": "Halloumi, akkawi, feta",
+       "allergens": [
+        "Milk"
+       ]
+      },
+      {
+       "name": "GRILLED HALLOUMI",
+       "price_usd": 10.0,
+       "description": "Grilled halloumi, figs, walnut",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Sesame Seeds"
+       ]
+      },
+      {
+       "name": "MAKDOUS",
+       "price_usd": 6.0,
+       "description": "Eggplant, walnut, chili paste, olive oil",
+       "allergens": [
+        "Nuts"
+       ]
+      },
+      {
+       "name": "VEGETABLE PLATE",
+       "price_usd": 5.0,
+       "description": "Tomatoes, cucumber, radish, olives, mint",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "MANAKISH",
+     "items": [
+      {
+       "name": "ZAATAR",
+       "price_usd": 3.5,
+       "description": "Zaatar, olive oil, sesame, sumac",
+       "allergens": [
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "CHEESE MIX",
+       "price_usd": 7.0,
+       "description": "Mozzarella, akkawi, bulghari",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "AKKAWI CHEESE",
+       "price_usd": 9.0,
+       "description": "Akkawi",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "KISHK",
+       "price_usd": 4.0,
+       "description": "Kishik, onions, tomatoes, olive oil",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "MUHAMMARA",
+       "price_usd": 4.0,
+       "description": "Tomatoes, onions, black seed",
+       "allergens": [
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "LAHM BI AJEEN",
+       "price_usd": 9.5,
+       "description": "Minced meat, tomatoes, onions",
+       "allergens": [
+        "Gluten"
+       ]
+      },
+      {
+       "name": "SUJUK & CHEESE",
+       "price_usd": 8.0,
+       "description": "Sujuk, cheese mix",
+       "allergens": [
+        "Milk",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "BEIRUT MIX",
+       "price_usd": 5.0,
+       "description": "Feta, tomatoes, onions, black seeds, purslane",
+       "allergens": [
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ALLITAH",
+     "items": [
+      {
+       "name": "LABNEH W MAKDOUS",
+       "price_usd": 8.0,
+       "description": "Toasted kaak, sesame, labneh, makdous",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "PICON",
+       "price_usd": 8.0,
+       "description": "Toasted kaak, sesame, picon, served with vegetables",
+       "allergens": [
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "AKKAWI",
+       "price_usd": 9.0,
+       "description": "Toasted kaak, sesame, akkawi, served with vegetables",
+       "allergens": [
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "HABASH W JEBNEH",
+       "price_usd": 10.0,
+       "description": "Toasted kaak, sesame, turkey, mozzarella, pickles, served with vegetables",
+       "allergens": [
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      },
+      {
+       "name": "CHOCOLATE & BANANA",
+       "price_usd": 7.0,
+       "description": "Toasted kaak, sesame, chocolate spread, banana, chantilly cream, pistachio",
+       "allergens": [
+        "Nuts",
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Beverages",
+   "sections": [
+    {
+     "name": "WATER",
+     "items": [
+      {
+       "name": "SMALL MINERAL WATER",
+       "price_usd": 3.5,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "LARGE MINERAL WATER",
+       "price_usd": 5.5,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "SMALL SPARKLING WATER",
+       "price_usd": 4.5,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "JUICES",
+     "items": [
+      {
+       "name": "FRESH LEMONADE",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "FRESH ORANGE",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "FRESH MINTED LEMONADE",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "SOFT DRINKS",
+     "items": [
+      {
+       "name": "ICE TEA PEACH",
+       "price_usd": 4.5,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "RED BULL",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "HOT BEVERAGES",
+     "items": [
+      {
+       "name": "WHITE COFFEE",
+       "price_usd": 2.5,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "TURKISH COFFEE",
+       "price_usd": 3.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "ESPRESSO",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "TEA",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "ESPRESSO DECAF",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "NESCAFE",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "CAFE LATTE",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "CAPPUCCINO",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "BEER",
+     "items": [
+      {
+       "name": "ALMAZA",
+       "price_usd": 5.5,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "ALMAZA LIGHT",
+       "price_usd": 5.5,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "LAZIZA (NON - ALCOHOLIC)",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "ARAK",
+     "items": [
+      {
+       "name": "ARAK GLASS",
+       "price_usd": 5.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "ARAK BRUN 1/4 BTL",
+       "price_usd": 14.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "ARAK BRUN 1/2 BTL",
+       "price_usd": 18.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "WHISKEY",
+     "items": [
+      {
+       "name": "J&B RARE GLASS",
+       "price_usd": 10.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "RED LABEL GLASS",
+       "price_usd": 8.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "BLACK LABEL GLASS",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "CHIVAS 12 GLASS",
+       "price_usd": 12.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "VODKA",
+     "items": [
+      {
+       "name": "STOLISHNAYA RED GLASS",
+       "price_usd": 9.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "RUSSIAN STANDARD GLASS",
+       "price_usd": 9.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "GREY GOOSE GLASS",
+       "price_usd": 15.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "GIN",
+     "items": [
+      {
+       "name": "GIN GLASS",
+       "price_usd": 9.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "LOCAL WHITE WINE",
+     "items": [
+      {
+       "name": "IXSIR, ALTITUDES WHITE GLASS",
+       "price_usd": 9.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "IXSIR, ALTITUDE WHITE WINE",
+       "price_usd": 35.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "BQA WHITE WINE",
+       "price_usd": 40.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "IXSIR, GRANDE RESERVE WHITE",
+       "price_usd": 50.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "KSARA, CHARDONNAY CUVEE DU PAPE",
+       "price_usd": 40.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "CHATEAU MARSYAS 2019 WHITE",
+       "price_usd": 55.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "LOCAL ROSE WINE",
+     "items": [
+      {
+       "name": "KSARA, NUANCE GLASS",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "KSARA, NUANCE",
+       "price_usd": 28.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "IXSIR, GRANDE RESERVE ROSE",
+       "price_usd": 50.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "LOCAL RED WINE",
+     "items": [
+      {
+       "name": "IXSIR, ALTITUDES RED GLASS",
+       "price_usd": 9.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "IXSIR, ALTITUDES RED",
+       "price_usd": 35.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "BQA RED WINE",
+       "price_usd": 40.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "KSARA, CABERNET SAUVIGNON",
+       "price_usd": 38.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "IXSIR, GRANDE RESERVE RED",
+       "price_usd": 58.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "CHATEAU MARSYAS 2019 RED",
+       "price_usd": 75.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "PROSECCO",
+     "items": [
+      {
+       "name": "PROSECCO GLASS",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "PROSECCO",
+       "price_usd": 38.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    },
+    {
+     "name": "MILKSHAKE",
+     "items": [
+      {
+       "name": "AVOCADO",
+       "price_usd": 14.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOCCHA",
+       "price_usd": 7.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MANGO PEACH",
+       "price_usd": 10.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "HOT CHOCOLATE",
+       "price_usd": 4.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "ICED COFFEE",
+       "price_usd": 3.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "STRAWBERRY MILKSHAKE",
+       "price_usd": 8.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "CHOCOLATE MILKSHAKE",
+       "price_usd": 9.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Tobacco",
+   "sections": [
+    {
+     "name": "TOBACCO",
+     "items": [
+      {
+       "name": "MOUASSAL HAMOUD W NAANA3",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL TEFE7",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL ENAB",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL ORANGE",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL ENAB NA3NA3",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL BLUEBERRY",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL 3ELKE NA3NA3",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL BATTIKH",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "MOUASSAL LOVE",
+       "price_usd": 11.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "AAJAMI",
+       "price_usd": 12.0,
+       "description": "",
+       "allergens": []
+      },
+      {
+       "name": "EXTRA RASS",
+       "price_usd": 5.0,
+       "description": "",
+       "allergens": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

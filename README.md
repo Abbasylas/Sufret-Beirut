@@ -32,7 +32,7 @@ The production preview runs at http://localhost:3000/. To serve elsewhere, deplo
 - The map needs internet access. The directions link uses the supplied coordinates independently. Reserve starts a phone call. Only the header links to Instagram.
 - The two local Latin type families are Inter and Fraunces. The public/fonts directory includes both OFL licenses. The Arabic signature in the image belongs to the supplied artwork.
 - App copy and base direction start in lib/site.ts. Use a translated dictionary and approved item strings before enabling Arabic. Direction follows locale, spacing is mostly logical, currency and telephone numbers keep LTR order, and the harbour retains its orientation.
-- Search is case-insensitive within the selected group and includes ingredients. Currency preference persists for the tab. A horizontally scrollable section bar follows vertical scrolling. Tap an adjacent section or swipe the bar. On the Food tab the breakfast shortcut appears from 06:00 to 11:59 in Asia/Beirut. This is a navigation choice, not a breakfast service cutoff.
+- Search is case-insensitive within the selected group and includes ingredients. Currency preference persists for the tab. A sticky bar holds a tab for every section, in menu order, and follows vertical scrolling. All sections opens an overview grouped under plain headings (lib/menu.ts), where guests can also switch between Food, Drinks and Tobacco. A section missing from those headings appears under More. On the Food tab the breakfast shortcut appears from 06:00 to 11:59 in Asia/Beirut. This is a navigation choice, not a breakfast service cutoff.
 - Tests load the built export directly in Chromium through Playwright. They compare names, prices, descriptions and allergen tags with the JSON, check all ten filter choices, search, empty results, morning timing, anchors, motion preferences, keyboard dismissal, metadata item totals and viewport overflow. They do not contact Google Maps, Instagram or telephone services.
 
 ## Menu editing
@@ -48,9 +48,19 @@ The five proposed highlights in app/page.tsx reference section and item position
 - [ ] Obtain the official story, approval for the proposed headline and closing line, and sign-off for the five featured dishes. Do not reuse social bio copy without permission.
 - [ ] Request Arabic translations for navigation, page copy, metadata, dish names, ingredients and allergen labels. Complete the Arabic dictionary, localize remaining English UI strings, check the Arabic font choice with the owner and test the full Arabic layout and assistive technology. No translated dish names have been invented.
 - [ ] Request a complete ingredient and allergen audit. There are 70 empty descriptions and 78 empty allergen lists. Examples for review include Mhalabia, the breakfast tray and Strawberry ice cream. No entries or tags were inferred from ingredients.
+- [ ] Have the kitchen, and ideally a dietitian, approve data/diet.json and the notes shown with the gluten and diabetes filters. Confirm cross-contact in fryers and on grills, sausage fillers, added sugar in dressings, and what is served with each dish.
 - [ ] Confirm the Manakish Muhammara ingredients and beverage grouping. The notes mention a spelling discrepancy, but the JSON uses MILKSHAKE. Keep the JSON authoritative until an updated file is approved. Verify the breakfast tray offer, exchange rate, prices, age notices and actual breakfast hours.
 - [ ] Verify daily hours, the pin and the supplied reservation number ending in 184 given the different number in one reel. The bay operator's phone number is excluded. Only enable WhatsApp if the owner confirms that the restaurant accepts it.
 - [ ] Confirm production domain and QR target, update the site origin, check the live map, telephone links, sharing card and performance on actual mobile hardware and hosting. Repeat accessibility, SEO and Lighthouse checks after replacing media.
+
+## Dietary filters
+
+Avoid gluten and Diabetes sit beside Allergens and can be combined with it and with search. They do not apply to Tobacco.
+
+- Avoid gluten is the same setting as the Gluten box in the Allergens dialog. It hides every item tagged Gluten, plus the entries under gluten_not_tagged in data/diet.json. Those are the three beers, which are made from barley, and the breakfast tray, which includes manakish. Their printed tags are unchanged.
+- While any allergen is excluded, items with an empty allergen list stay visible but say that no allergens are recorded. Plain water is exempt.
+- Diabetes shows only the entries under diabetes in data/diet.json. That list was made by reading the printed names and descriptions. It leaves out sweets, sugary drinks, alcohol, molasses and dishes built around bread, rice, grains or potatoes. It is not based on measured carbohydrates. A new or renamed dish stays hidden until its id is added.
+- An id is the section name and item name in lower case with hyphens, as in the item's link. The build stops if an id in data/diet.json no longer matches the menu.
 
 ## Static delivery
 

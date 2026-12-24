@@ -41,3 +41,38 @@ export const slug = (name: string) =>
 export const itemId = (category: Category, item: Item) =>
   slug(category.name) + "-" + slug(item.name);
 export const currentMenu = source.source;
+// Headings for the "All sections" overview. Order inside a heading follows the menu.
+const headings: Record<string, string[]> = {
+  "Mezze and salads": [
+    "ARMASHET",
+    "SALADS",
+    "COLD MEZZE",
+    "FATTEH",
+    "HOT MEZZE",
+  ],
+  Mains: ["GRILL & PLATTERS", "SUFRET WLEDNA"],
+  "Breakfast and bakery": ["BREAKFAST", "MANAKISH", "ALLITAH"],
+  Sweets: ["DESSERTS", "ARABIC ICE CREAM"],
+  "Soft and hot drinks": [
+    "WATER",
+    "JUICES",
+    "SOFT DRINKS",
+    "HOT BEVERAGES",
+    "MILKSHAKE",
+  ],
+  "Beer and spirits": ["BEER", "ARAK", "WHISKEY", "VODKA", "GIN"],
+  Wine: ["LOCAL WHITE WINE", "LOCAL ROSE WINE", "LOCAL RED WINE", "PROSECCO"],
+};
+export function overview(sections: Category[]) {
+  const placed = Object.values(headings).flat();
+  return [
+    ...Object.entries(headings).map(([heading, names]) => ({
+      heading,
+      sections: sections.filter((s) => names.includes(s.name)),
+    })),
+    {
+      heading: "More",
+      sections: sections.filter((s) => !placed.includes(s.name)),
+    },
+  ].filter((h) => h.sections.length);
+}

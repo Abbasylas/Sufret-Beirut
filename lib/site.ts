@@ -23,6 +23,16 @@ export const ui = {
     groups: ["Food", "Drinks", "Tobacco"],
     search: "Search menu",
     filter: "Allergens",
+    sections: "All sections",
+    gluten: "Avoid gluten",
+    glutenNote:
+      "Dishes listed with gluten are hidden. Shared fryers and surfaces are not covered. Tell staff if you have coeliac disease.",
+    diabetes: "Diabetes",
+    diabetesNote:
+      "Hides sweets, sugary drinks, alcohol, molasses and dishes built around bread, rice, grains or potatoes. Carbs are not measured, and beans still count. Ask staff about portions.",
+    allergenNote:
+      "Only listed allergens are filtered. Please check with staff.",
+    unrecorded: "No allergens recorded. Ask staff.",
     warning: "Allergen information may be incomplete. Ask staff.",
   },
   ar: null, // TODO: approved Arabic copy, item names and descriptions

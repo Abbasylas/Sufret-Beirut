@@ -10,9 +10,11 @@ import {
   slug,
   itemId,
   currentMenu,
+  overview,
   type Category,
   type Item,
 } from "@/lib/menu";
+import { GLUTEN, contains, suitsDiabetes, unrecorded } from "@/lib/diet";
 function beirutMorning() {
   const hour = Number(
     new Intl.DateTimeFormat("en-GB", {
@@ -27,10 +29,12 @@ function Row({
   item,
   section,
   ll,
+  ask,
 }: {
   item: Item;
   section: Category;
   ll: boolean;
+  ask: boolean;
 }) {
   const [name, portion] = title(item.name).split(/ (?=\()/);
   return (
@@ -65,6 +69,7 @@ function Row({
           ))}
         </ul>
       )}
+      {ask && <p className="ask">{labels.unrecorded}</p>}
     </li>
   );
 }
@@ -77,10 +82,12 @@ function Exclusions({
 }) {
   const modal = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState<string[]>([]);
+  // Gluten has its own button beside this one.
+  const others = value.filter((a) => a !== GLUTEN).length;
   return (
     <>
       <button
-        className="filter flex items-center"
+        className={"chip" + (others ? " on" : "")}
         aria-haspopup="dialog"
         aria-describedby="warning"
         onClick={() => {
@@ -88,9 +95,9 @@ function Exclusions({
           modal.current?.showModal();
         }}
       >
-        <Icon name="filter" size={18} />
+        <Icon name="filter" size={16} />
         {labels.filter}
-        {value.length > 0 ? " (" + value.length + ")" : ""}
+        {others > 0 ? " (" + others + ")" : ""}
       </button>
       <dialog
         aria-labelledby="filter-title"
@@ -149,14 +156,43 @@ function Exclusions({
     </>
   );
 }
-function Rail({ sections }: { sections: Category[] }) {
+function Groups({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (group: number) => void;
+}) {
+  return (
+    <div className="switch flex" role="group" aria-label="Menu group">
+      {labels.groups.map((t, i) => (
+        <button
+          type="button"
+          key={t}
+          aria-pressed={value === i}
+          onClick={() => onChange(i)}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
+}
+function Rail({
+  sections,
+  onOverview,
+}: {
+  sections: Category[];
+  onOverview: () => void;
+}) {
   const [active, setActive] = useState(0);
   const rail = useRef<HTMLElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const selected = Math.min(active, sections.length - 1);
   useLayoutEffect(() => {
     const nodes = sections.map((s) => document.getElementById(slug(s.name))!);
     function update() {
-      const y = (rail.current?.offsetHeight ?? 0) + 12;
+      const y = (rail.current?.offsetHeight ?? 0) + 24;
       let next = 0;
       for (let i = 1; i < nodes.length; i++) {
         if (nodes[i].getBoundingClientRect().top > y) break;
@@ -178,36 +214,43 @@ function Rail({ sections }: { sections: Category[] }) {
       window.removeEventListener("resize", update);
     };
   }, [sections]);
+  // Keep the current tab in view without moving the page.
   useLayoutEffect(() => {
-    const strip = rail.current!;
+    const box = strip.current!;
     function align() {
-      const current = strip.querySelector<HTMLElement>("[aria-current]")!;
-      const outer = strip.getBoundingClientRect(),
+      const current = box.querySelector<HTMLElement>("[aria-current]")!;
+      const outer = box.getBoundingClientRect(),
         inner = current.getBoundingClientRect();
-      strip.scrollLeft +=
+      box.scrollLeft +=
         inner.left + inner.width / 2 - outer.left - outer.width / 2;
     }
     align();
     const observer = new ResizeObserver(align);
-    observer.observe(strip);
+    observer.observe(box);
     return () => observer.disconnect();
   }, [selected, sections]);
   return (
     <nav className="rail" aria-label="Menu sections" ref={rail}>
-      {sections.map((s, i) => (
-        <a
-          href={"#" + slug(s.name)}
-          key={s.name}
-          aria-current={i === selected ? "location" : undefined}
-          className={
-            i === selected ? "selected" : i < selected ? "before" : "after"
-          }
-        >
-          {i === selected - 1 && <Icon name="right" size={14} />}
-          <span>{title(s.name)}</span>
-          {i === selected + 1 && <Icon name="right" size={14} />}
-        </a>
-      ))}
+      <button
+        className="overview-open"
+        aria-haspopup="dialog"
+        onClick={onOverview}
+      >
+        <Icon name="list" size={18} />
+        {labels.sections}
+      </button>
+      <div className="strip" ref={strip}>
+        {sections.map((s, i) => (
+          <a
+            href={"#" + slug(s.name)}
+            key={s.name}
+            aria-current={i === selected ? "location" : undefined}
+            className={i === selected ? "selected" : undefined}
+          >
+            {title(s.name)}
+          </a>
+        ))}
+      </div>
     </nav>
   );
 }
@@ -216,8 +259,14 @@ export default function Menu() {
   const [ll, setLL] = useState(false);
   const [q, setQ] = useState("");
   const [excluded, setExcluded] = useState<string[]>([]);
+  const [diabetes, setDiabetes] = useState(false);
   const [morning, setMorning] = useState(false);
   const search = useRef<HTMLInputElement>(null);
+  const map = useRef<HTMLDialogElement>(null);
+  const catalogue = useRef<HTMLDivElement>(null);
+  // Tobacco is not food, so dietary filters pause there.
+  const dietary = group !== 2;
+  const filtering = dietary && (excluded.length > 0 || diabetes);
   const term = q.trim().toLowerCase();
   const sections = useMemo(
     () =>
@@ -228,11 +277,13 @@ export default function Menu() {
             (i) =>
               (!term ||
                 (i.name + " " + i.description).toLowerCase().includes(term)) &&
-              !excluded.some((x) => i.allergens.includes(x)),
+              (!dietary ||
+                (!excluded.some((x) => contains(s, i, x)) &&
+                  (!diabetes || suitsDiabetes(s, i)))),
           ),
         }))
         .filter((s) => s.items.length),
-    [term, group, excluded],
+    [term, group, dietary, excluded, diabetes],
   );
   const count = sections.reduce((sum, s) => sum + s.items.length, 0);
   useEffect(() => {
@@ -260,9 +311,19 @@ export default function Menu() {
     if (location.hash)
       history.replaceState(null, "", location.pathname + location.search);
   }
+  function changeGroup(next: number) {
+    setGroup(next);
+    resetHash();
+  }
+  // A new group starts at its first section, not halfway down.
+  useLayoutEffect(() => {
+    const top = catalogue.current!.getBoundingClientRect().top;
+    if (top < 0) document.getElementById("controls")!.scrollIntoView();
+  }, [group]);
   function clear() {
     setQ("");
     setExcluded([]);
+    setDiabetes(false);
     resetHash();
     search.current?.focus();
   }
@@ -276,20 +337,7 @@ export default function Menu() {
     <div className="menu-wrap">
       <div id="controls" className="toolbox">
         <div className="mode flex items-center justify-between">
-          <div className="switch flex" role="group" aria-label="Menu group">
-            {labels.groups.map((t, i) => (
-              <button
-                key={t}
-                aria-pressed={group === i}
-                onClick={() => {
-                  setGroup(i);
-                  resetHash();
-                }}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+          <Groups value={group} onChange={changeGroup} />
           <div
             role="group"
             aria-label="Currency"
@@ -307,30 +355,62 @@ export default function Menu() {
             ))}
           </div>
         </div>
-        <div className="tools flex items-center">
-          <label className="searchbox flex items-center">
-            <Icon name="search" />
-            <input
-              ref={search}
-              type="search"
-              value={q}
-              placeholder={labels.search}
-              aria-label="Search by name or ingredient in this group"
-              onChange={(e) => {
-                setQ(e.target.value);
-                resetHash();
-              }}
-            />
-          </label>
-          <Exclusions
-            value={excluded}
-            onChange={(a) => {
-              setExcluded(a);
+        <label className="searchbox flex items-center">
+          <Icon name="search" />
+          <input
+            ref={search}
+            type="search"
+            value={q}
+            placeholder={labels.search}
+            aria-label="Search by name or ingredient in this group"
+            onChange={(e) => {
+              setQ(e.target.value);
               resetHash();
             }}
           />
-        </div>
-        <p id="warning">{labels.warning}</p>
+        </label>
+        {dietary && (
+          <>
+            <div
+              className="chips flex flex-wrap"
+              role="group"
+              aria-label="Dietary filters"
+            >
+              <button
+                className="chip"
+                aria-pressed={excluded.includes(GLUTEN)}
+                onClick={() => {
+                  setExcluded(
+                    excluded.includes(GLUTEN)
+                      ? excluded.filter((a) => a !== GLUTEN)
+                      : [...excluded, GLUTEN],
+                  );
+                  resetHash();
+                }}
+              >
+                {labels.gluten}
+              </button>
+              <button
+                className="chip"
+                aria-pressed={diabetes}
+                onClick={() => {
+                  setDiabetes(!diabetes);
+                  resetHash();
+                }}
+              >
+                {labels.diabetes}
+              </button>
+              <Exclusions
+                value={excluded}
+                onChange={(a) => {
+                  setExcluded(a);
+                  resetHash();
+                }}
+              />
+            </div>
+            <p id="warning">{labels.warning}</p>
+          </>
+        )}
       </div>
       {group > 0 && (
         <p className="adult">
@@ -344,50 +424,104 @@ export default function Menu() {
           <Icon name="down" size={16} />
         </a>
       )}
-      <div
-        role="status"
-        className={term || excluded.length ? "results" : "sr-only"}
-      >
-        {count === 0
-          ? "No matching items"
-          : count +
-            " " +
-            labels.groups[group].toLowerCase() +
-            " " +
-            (count === 1 ? "result" : "results")}
+      <div className={term || filtering ? "summary" : "sr-only"}>
+        <div className="flex items-center justify-between">
+          <div role="status">
+            {count === 0
+              ? "No matching items"
+              : count +
+                " " +
+                labels.groups[group].toLowerCase() +
+                " " +
+                (count === 1 ? "result" : "results")}
+          </div>
+          {(filtering || term) && (
+            <button onClick={clear} className="reset">
+              {filtering ? "Reset filters and search" : "Clear search"}
+            </button>
+          )}
+        </div>
+        {filtering && excluded.includes(GLUTEN) && <p>{labels.glutenNote}</p>}
+        {filtering && diabetes && <p>{labels.diabetesNote}</p>}
+        {filtering && excluded.some((a) => a !== GLUTEN) && (
+          <p>{labels.allergenNote}</p>
+        )}
       </div>
-      {(excluded.length > 0 || term) && (
-        <button onClick={clear} className="reset">
-          {excluded.length ? "Reset filters and search" : "Clear search"}
-        </button>
-      )}
-      {excluded.length > 0 && (
-        <p className="filtered">
-          Only listed allergens are filtered. Please check with staff.
-        </p>
-      )}
       {sections.length > 0 && !term && group !== 2 && (
-        <Rail sections={sections} />
+        <Rail sections={sections} onOverview={() => map.current?.showModal()} />
       )}
-      <div className="catalogue">
-        {sections.map((s, i) => (
-          <section
-            className="menu-section"
-            key={s.name}
-            id={slug(s.name)}
-            tabIndex={-1}
-          >
-            <h2 className={term || i > 0 ? "category" : "sr-only"}>
-              {title(s.name)}
-              <Wave />
-            </h2>
-            <ul className="rows grid md:grid-cols-2">
-              {s.items.map((item) => (
-                <Row key={item.name} item={item} section={s} ll={ll} />
-              ))}
-            </ul>
-          </section>
-        ))}
+      <dialog
+        className="overview"
+        ref={map}
+        aria-labelledby="overview-title"
+        onClick={(e) => {
+          if (e.target === map.current) map.current.close();
+        }}
+      >
+        <div className="overview-body">
+          <div className="flex items-center justify-between">
+            <h2 id="overview-title">{labels.sections}</h2>
+            <button
+              type="button"
+              aria-label="Close sections"
+              onClick={() => map.current?.close()}
+            >
+              <Icon name="x" size={22} />
+            </button>
+          </div>
+          <Groups value={group} onChange={changeGroup} />
+          {sections.length === 0 && <p>No matching items</p>}
+          {overview(sections).map((h) => (
+            <div key={h.heading} className="cluster">
+              <h3>{h.heading}</h3>
+              <ul>
+                {h.sections.map((s) => (
+                  <li key={s.name}>
+                    <a
+                      href={"#" + slug(s.name)}
+                      onClick={() => map.current?.close()}
+                    >
+                      {title(s.name)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </dialog>
+      <div className="catalogue" ref={catalogue}>
+        {sections.map((s) => {
+          const asks = s.items.filter(
+            (i) => filtering && excluded.length > 0 && unrecorded(s, i),
+          );
+          const all = asks.length === s.items.length;
+          return (
+            <section
+              className="menu-section"
+              key={s.name}
+              id={slug(s.name)}
+              tabIndex={-1}
+            >
+              <h2 className="category">
+                {title(s.name)}
+                <Wave />
+              </h2>
+              {all && <p className="ask">{labels.unrecorded}</p>}
+              <ul className="rows grid md:grid-cols-2">
+                {s.items.map((item) => (
+                  <Row
+                    key={item.name}
+                    item={item}
+                    section={s}
+                    ll={ll}
+                    ask={!all && asks.includes(item)}
+                  />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
       <div className="return flex items-center justify-between">
         <a href="#controls">Back to menu</a>

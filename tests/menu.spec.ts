@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { join } from "node:path";
 import source from "../data/menu.json";
+import diet from "../data/diet.json";
 // Exercise the real static export without depending on a port, DNS or a live map provider.
 test.beforeEach(async ({ page }) => {
   await page.route("**/*", (route) => {
@@ -109,6 +110,66 @@ test("morning shortcut, scrolling and deep links", async ({ page }) => {
   await page.goto("/menu/#cold-mezze-hummus");
   await expect(page.locator("#cold-mezze-hummus")).toBeInViewport();
   await expect(page.locator(".jump")).toHaveCount(0);
+});
+test("gluten and diabetes filters", async ({ page }) => {
+  await page.goto("/menu/");
+  const rows = page.locator(".dish");
+  const gluten = page.getByRole("button", { name: "Avoid gluten" });
+  const diabetes = page.getByRole("button", { name: "Diabetes" });
+  const food = source.menu[0].sections.flatMap((s) => s.items);
+  await gluten.click();
+  await expect(gluten).toHaveAttribute("aria-pressed", "true");
+  // The breakfast tray lists manakish but carries no tag.
+  await expect(rows).toHaveCount(
+    food.filter((i) => !i.allergens.includes("Gluten")).length - 1,
+  );
+  await expect(page.locator(".tags", { hasText: "Gluten" })).toHaveCount(0);
+  await expect(page.locator("#hot-mezze-fries .ask")).toBeVisible();
+  await expect(page.locator("#cold-mezze-hummus .ask")).toHaveCount(0);
+  // One setting, shown both as a button and in the dialog.
+  await page.getByRole("button", { name: "Allergens" }).click();
+  await expect(page.getByLabel("Gluten", { exact: true })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Drinks", exact: true }).click();
+  await expect(page.locator("#beer")).toHaveCount(0);
+  await expect(page.locator("#water .ask")).toHaveCount(0);
+  await expect(page.locator("#juices .ask")).toHaveCount(1);
+  await gluten.click();
+  await diabetes.click();
+  const shown = await rows.evaluateAll((n) => n.map((x) => x.id));
+  await page.getByRole("button", { name: "Food", exact: true }).click();
+  await expect(page.locator("#desserts")).toHaveCount(0);
+  shown.push(...(await rows.evaluateAll((n) => n.map((x) => x.id))));
+  expect(shown.sort()).toEqual([...diet.diabetes].sort());
+  await page.getByRole("button", { name: "Tobacco", exact: true }).click();
+  await expect(rows).toHaveCount(11);
+  await expect(diabetes).toHaveCount(0);
+  await page.getByRole("button", { name: "Food", exact: true }).click();
+  await page.getByText("Reset filters and search").click();
+  await expect(rows).toHaveCount(76);
+});
+test("every section is reachable from the bar and the overview", async ({
+  page,
+}) => {
+  await page.goto("/menu/");
+  const dialog = page.getByRole("dialog");
+  const open = page.getByRole("button", { name: "All sections" });
+  await expect(page.locator(".rail a")).toHaveCount(12);
+  await page.locator('.rail a[href="#desserts"]').click();
+  await open.click();
+  await expect(dialog.getByRole("link")).toHaveCount(12);
+  await dialog.getByRole("button", { name: "Drinks" }).click();
+  await expect(dialog.getByRole("link")).toHaveCount(14);
+  await expect(dialog.getByText("More", { exact: true })).toHaveCount(0);
+  await dialog.getByRole("link", { name: "Whiskey" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator(".rail .selected")).toHaveText("Whiskey");
+  await expect(page.locator("#whiskey h2")).toBeInViewport();
+  // The heading must clear the sticky bar.
+  const [bar, heading] = await Promise.all(
+    [".rail", "#whiskey h2"].map((s) => page.locator(s).boundingBox()),
+  );
+  expect(heading!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
 });
 test("sunrise once per session and reduced motion", async ({ page }) => {
   await page.addInitScript(() =>

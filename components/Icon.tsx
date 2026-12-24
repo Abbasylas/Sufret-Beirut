@@ -16,6 +16,7 @@ const glyphs: Record<string, string> = {
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
   filter:
     "M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM17 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z",
+  list: "M4 6h16M4 12h16M4 18h10",
   x: "M5 5l14 14M5 19 19 5",
   "Sesame Seeds":
     "M8 4C1 9 1 15 6 14Q10 13 8 4ZM20 4Q11 6 12 11Q17 15 20 4ZM17 15Q8 14 8 19Q12 23 17 15Z",

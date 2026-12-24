@@ -146,6 +146,36 @@
 .strip a:focus-visible {
   outline-offset: -3px;
 }
+.pager {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .pager {
+    display: flex;
+    flex: none;
+  }
+  .pager button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    min-height: 44px;
+  }
+  .pager button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .pager .back svg,
+  [dir="rtl"] .pager button:not(.back) svg {
+    transform: rotate(180deg);
+  }
+  [dir="rtl"] .pager .back svg {
+    transform: none;
+  }
+  .strip {
+    margin-inline-end: 0;
+    padding-inline-end: 0;
+  }
+}
 .strip .selected {
   color: var(--rust);
   border-bottom-color: var(--clay);
@@ -254,6 +284,13 @@
 }
 .summary p + p {
   margin-top: 8px;
+}
+.elsewhere {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 700;
 }
 .reset {
   min-height: 44px;

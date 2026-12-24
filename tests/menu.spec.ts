@@ -161,6 +161,93 @@ test("every section is reachable from the bar and the overview", async ({
   );
   expect(heading!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
 });
+for (const [width, height] of [
+  [360, 640],
+  [1440, 1100],
+])
+  test(`every tab and overview link works at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/menu/");
+    const depth = await page.evaluate(() => history.length);
+    for (const group of ["Food", "Drinks"]) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.locator(".mode").getByRole("button", { name: group }).click();
+      const names = await page.locator(".strip a").allTextContents();
+      // Backwards as well, since the last sections cannot reach the bar.
+      for (const name of [...names, ...names.toReversed()]) {
+        await page
+          .locator(".strip")
+          .getByRole("link", { name, exact: true })
+          .click();
+        await expect(page.locator(".strip .selected")).toHaveText(name);
+        await expect(page.locator(".strip .selected")).toBeInViewport({
+          ratio: 0.99,
+        });
+        await expect(
+          page.getByRole("heading", { name, exact: true, level: 2 }),
+        ).toBeInViewport();
+      }
+      for (const name of names) {
+        await page.getByRole("button", { name: "All sections" }).click();
+        await page
+          .getByRole("dialog")
+          .getByRole("link", { name, exact: true })
+          .click();
+        await expect(page.locator(".strip .selected")).toHaveText(name);
+      }
+    }
+    // Back leaves the menu instead of replaying every tap.
+    expect(await page.evaluate(() => history.length)).toBe(depth);
+  });
+test("links open sections and dishes in any group", async ({ page }) => {
+  for (const [id, group] of [
+    ["manakish", "Food"],
+    ["whiskey", "Drinks"],
+    ["beer-almaza", "Drinks"],
+    ["tobacco", "Tobacco"],
+  ]) {
+    await page.goto("about:blank");
+    await page.goto("/menu/#" + id);
+    await expect(page.locator(".mode [aria-pressed=true]").first()).toHaveText(
+      group,
+    );
+    await expect(page.locator("#" + id)).toBeInViewport();
+  }
+});
+test("mouse arrows reach every tab", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/menu/");
+  const last = page.locator('.strip a[href="#allitah"]');
+  const [back, next] = await page.locator(".pager button").all();
+  await expect(last).not.toBeInViewport({ ratio: 0.99 });
+  await expect(back).toBeDisabled();
+  await next.click();
+  await expect(last).toBeInViewport({ ratio: 0.99 });
+  await expect(next).toBeDisabled();
+  await back.click();
+  await expect(back).toBeDisabled();
+});
+test("blank space inside a full-screen dialog keeps it open", async ({
+  page,
+}) => {
+  await page.goto("/menu/");
+  await page.getByRole("button", { name: "Allergens" }).click();
+  const dialog = page.getByRole("dialog");
+  await page.getByLabel("Milk", { exact: true }).check();
+  await page.mouse.click(180, 812);
+  await expect(dialog).toBeVisible();
+  await expect(page.getByLabel("Milk", { exact: true })).toBeChecked();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.mouse.click(10, 10);
+  await expect(dialog).not.toBeVisible();
+});
+test("search points to matches in other groups", async ({ page }) => {
+  await page.goto("/menu/");
+  await page.getByRole("searchbox").fill("almaza");
+  await expect(page.getByRole("status")).toContainText("No matching");
+  await page.getByRole("button", { name: "2 more in Drinks" }).click();
+  await expect(page.locator(".dish")).toHaveCount(2);
+});
 test("sunrise once per session and reduced motion", async ({ page }) => {
   await page.addInitScript(() =>
     document.addEventListener("animationstart", (e) => {

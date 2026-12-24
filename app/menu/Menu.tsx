@@ -1,5 +1,13 @@
 "use client";
-import { useEffect, useRef, useState, useMemo, useLayoutEffect } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useMemo,
+  useLayoutEffect,
+  type MouseEvent,
+  type RefObject,
+} from "react";
 import { Icon, Wave } from "@/components/Icon";
 import { labels } from "@/lib/site";
 import {
@@ -26,6 +34,26 @@ function beirutMorning() {
   );
   return hour >= 6 && hour < 12;
 }
+// Full-screen dialogs have blank space of their own, so compare positions.
+function closeOnBackdrop(e: MouseEvent<HTMLDialogElement>) {
+  const box = e.currentTarget.getBoundingClientRect();
+  if (
+    e.target === e.currentTarget &&
+    (e.clientX < box.left ||
+      e.clientX > box.right ||
+      e.clientY < box.top ||
+      e.clientY > box.bottom)
+  )
+    e.currentTarget.close();
+}
+const groupOf = (id: string) =>
+  groups.findIndex((g) =>
+    g.sections.some(
+      (s) => slug(s.name) === id || s.items.some((i) => itemId(s, i) === id),
+    ),
+  );
+const matches = (item: Item, term: string) =>
+  (item.name + " " + item.description).toLowerCase().includes(term);
 function Row({
   item,
   section,
@@ -104,9 +132,7 @@ function Exclusions({
         aria-labelledby="filter-title"
         aria-describedby="filter-info"
         ref={modal}
-        onClick={(e) => {
-          if (e.target === modal.current) modal.current.close();
-        }}
+        onClick={closeOnBackdrop}
       >
         <form method="dialog" onSubmit={() => onChange(draft)}>
           <div className="flex items-center justify-between">
@@ -181,11 +207,16 @@ function Groups({
 }
 function Rail({
   sections,
+  target,
+  onJump,
   onOverview,
 }: {
   sections: Category[];
+  target: RefObject<string>;
+  onJump: (e: MouseEvent, id: string) => void;
   onOverview: () => void;
 }) {
+  const [overflow, setOverflow] = useState({ start: false, end: false });
   const [active, setActive] = useState(0);
   const rail = useRef<HTMLElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -194,27 +225,33 @@ function Rail({
     const nodes = sections.map((s) => document.getElementById(slug(s.name))!);
     function update() {
       const y = (rail.current?.offsetHeight ?? 0) + 24;
+      const tops = nodes.map((n) => n.getBoundingClientRect().top);
       let next = 0;
-      for (let i = 1; i < nodes.length; i++) {
-        if (nodes[i].getBoundingClientRect().top > y) break;
-        next = i;
-      }
+      while (next + 1 < tops.length && tops[next + 1] <= y) next++;
+      // The last sections cannot reach the bar. Show the one that was chosen,
+      // or the final one when the guest scrolled here.
       if (
-        window.scrollY > 0 &&
         window.scrollY + innerHeight >=
-          document.documentElement.scrollHeight - 2
-      )
-        next = nodes.length - 1;
+        document.documentElement.scrollHeight - 2
+      ) {
+        const chosen = sections.findIndex(
+          (s) => slug(s.name) === target.current,
+        );
+        if (chosen > next) next = chosen;
+        else if (chosen < 0 && window.scrollY > 0) next = nodes.length - 1;
+      } else target.current = "";
       setActive(next);
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
     };
-  }, [sections]);
+  }, [sections, target]);
   // Keep the current tab in view without moving the page.
   useLayoutEffect(() => {
     const box = strip.current!;
@@ -230,6 +267,31 @@ function Rail({
     observer.observe(box);
     return () => observer.disconnect();
   }, [selected, sections]);
+  useLayoutEffect(() => {
+    const box = strip.current!;
+    function measure() {
+      // scrollLeft is negative in right-to-left layouts.
+      const x = Math.abs(box.scrollLeft);
+      const start = x > 1,
+        end = x + box.clientWidth < box.scrollWidth - 1;
+      setOverflow((o) =>
+        o.start === start && o.end === end ? o : { start, end },
+      );
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    box.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      box.removeEventListener("scroll", measure);
+    };
+  }, [sections]);
+  function page(step: number) {
+    const box = strip.current!;
+    const flip = getComputedStyle(box).direction === "rtl" ? -1 : 1;
+    box.scrollBy({ left: step * flip * box.clientWidth * 0.7 });
+  }
   return (
     <nav className="rail" aria-label="Menu sections" ref={rail}>
       <button
@@ -247,11 +309,32 @@ function Rail({
             key={s.name}
             aria-current={i === selected ? "location" : undefined}
             className={i === selected ? "selected" : undefined}
+            onClick={(e) => onJump(e, slug(s.name))}
           >
             {title(s.name)}
           </a>
         ))}
       </div>
+      {/* For a mouse, which cannot swipe. Keyboards reach the tabs directly. */}
+      {(overflow.start || overflow.end) && (
+        <div className="pager" aria-hidden="true">
+          <button
+            tabIndex={-1}
+            className="back"
+            disabled={!overflow.start}
+            onClick={() => page(-1)}
+          >
+            <Icon name="right" size={18} />
+          </button>
+          <button
+            tabIndex={-1}
+            disabled={!overflow.end}
+            onClick={() => page(1)}
+          >
+            <Icon name="right" size={18} />
+          </button>
+        </div>
+      )}
     </nav>
   );
 }
@@ -264,6 +347,8 @@ export default function Menu() {
   const search = useRef<HTMLInputElement>(null);
   const map = useRef<HTMLDialogElement>(null);
   const catalogue = useRef<HTMLDivElement>(null);
+  const target = useRef("");
+  const pending = useRef("");
   // Tobacco is not food, so allergen filters pause there.
   const dietary = group !== 2;
   const filtering = dietary && excluded.length > 0;
@@ -275,14 +360,27 @@ export default function Menu() {
           ...s,
           items: s.items.filter(
             (i) =>
-              (!term ||
-                (i.name + " " + i.description).toLowerCase().includes(term)) &&
+              (!term || matches(i, term)) &&
               (!dietary || !excluded.some((x) => i.allergens.includes(x))),
           ),
         }))
         .filter((s) => s.items.length),
     [term, group, dietary, excluded],
   );
+  const elsewhere = term
+    ? groups
+        .map((g, i) => ({
+          i,
+          n: g.sections
+            .flatMap((s) => s.items)
+            .filter(
+              (x) =>
+                matches(x, term) &&
+                (i === 2 || !excluded.some((a) => x.allergens.includes(a))),
+            ).length,
+        }))
+        .filter((g) => g.i !== group && g.n)
+    : [];
   const count = sections.reduce((sum, s) => sum + s.items.length, 0);
   useEffect(() => {
     const refresh = () => setMorning(beirutMorning());
@@ -313,8 +411,43 @@ export default function Menu() {
     setGroup(next);
     resetHash();
   }
-  // A new group starts at its first section, not halfway down.
+  // Replace the address instead of adding to it, so Back leaves the menu.
+  function go(id: string) {
+    target.current = id;
+    location.replace("#" + id);
+  }
+  function jumpTo(e: MouseEvent, id: string) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    map.current?.close();
+    go(id);
+  }
+  // Links can point into any group. Open the right one before scrolling.
+  useEffect(() => {
+    function follow() {
+      const id = location.hash.slice(1);
+      const next = groupOf(id);
+      if (next < 0 || document.getElementById(id)) return;
+      pending.current = id;
+      setQ("");
+      setExcluded([]);
+      setGroup(next);
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
   useLayoutEffect(() => {
+    if (!pending.current || !document.getElementById(pending.current)) return;
+    go(pending.current);
+    pending.current = "";
+  }, [sections]);
+  // A new group starts at its first section, not halfway down.
+  const lastGroup = useRef(group);
+  useLayoutEffect(() => {
+    if (lastGroup.current === group) return;
+    lastGroup.current = group;
+    if (location.hash) return;
     const top = catalogue.current!.getBoundingClientRect().top;
     if (top < 0) document.getElementById("controls")!.scrollIntoView();
   }, [group]);
@@ -406,7 +539,11 @@ export default function Menu() {
         </p>
       )}
       {jump && (
-        <a className="jump" href={"#" + breakfast}>
+        <a
+          className="jump"
+          href={"#" + breakfast}
+          onClick={(e) => jumpTo(e, breakfast)}
+        >
           Jump to {title(groups[0].sections[9].name)}{" "}
           <Icon name="down" size={16} />
         </a>
@@ -428,21 +565,33 @@ export default function Menu() {
             </button>
           )}
         </div>
+        {elsewhere.map((g) => (
+          <button
+            key={g.i}
+            className="elsewhere"
+            onClick={() => changeGroup(g.i)}
+          >
+            {g.n} more in {labels.groups[g.i]} <Icon name="right" size={14} />
+          </button>
+        ))}
         {filtering && excluded.includes(GLUTEN) && <p>{labels.glutenNote}</p>}
         {filtering && excluded.some((a) => a !== GLUTEN) && (
           <p>{labels.allergenNote}</p>
         )}
       </div>
       {sections.length > 0 && !term && group !== 2 && (
-        <Rail sections={sections} onOverview={() => map.current?.showModal()} />
+        <Rail
+          sections={sections}
+          target={target}
+          onJump={jumpTo}
+          onOverview={() => map.current?.showModal()}
+        />
       )}
       <dialog
         className="overview"
         ref={map}
         aria-labelledby="overview-title"
-        onClick={(e) => {
-          if (e.target === map.current) map.current.close();
-        }}
+        onClick={closeOnBackdrop}
       >
         <div className="overview-body">
           <div className="flex items-center justify-between">
@@ -465,7 +614,7 @@ export default function Menu() {
                   <li key={s.name}>
                     <a
                       href={"#" + slug(s.name)}
-                      onClick={() => map.current?.close()}
+                      onClick={(e) => jumpTo(e, slug(s.name))}
                     >
                       {title(s.name)}
                     </a>
@@ -508,7 +657,9 @@ export default function Menu() {
         })}
       </div>
       <div className="return flex items-center justify-between">
-        <a href="#controls">Back to menu</a>
+        <a href="#controls" onClick={(e) => jumpTo(e, "controls")}>
+          Back to menu
+        </a>
         <a href={currentMenu}>
           Original menu <Icon name="up" size={16} />
         </a>

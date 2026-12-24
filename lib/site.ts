@@ -1,9 +1,11 @@
+// Vercel supplies its own production address. Set NEXT_PUBLIC_SITE_URL for any other host.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const site = {
   name: "Sufret Beirut",
   arabic: "سُفرة بيروت",
   origin:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://sufret-beirut-sunrise.sleek-ape-4609.chatgpt.site",
+    (vercel ? "https://" + vercel : "https://sufret-beirut.vercel.app"),
   phone: "+961 3 140 184",
   instagram: "https://www.instagram.com/sufretbeirut/",
   lat: 33.9025147,

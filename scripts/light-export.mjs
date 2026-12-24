@@ -27,6 +27,9 @@ const {
     "process.env.NEXT_PUBLIC_SITE_URL": JSON.stringify(
       process.env.NEXT_PUBLIC_SITE_URL || "",
     ),
+    "process.env.VERCEL_PROJECT_PRODUCTION_URL": JSON.stringify(
+      process.env.VERCEL_PROJECT_PRODUCTION_URL || "",
+    ),
   },
 });
 // The script goes inside the page. Vercel publishes only the files Next itself

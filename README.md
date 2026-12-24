@@ -23,7 +23,7 @@ npm test
 npm start
 ```
 
-The production preview runs at http://localhost:3000/. To serve elsewhere, deploy the contents of out/ at the root of an HTTPS host that serves directory index files. Set NEXT_PUBLIC_SITE_URL to the approved origin without a trailing slash before building. Without that variable the JSON-LD and sharing URLs point to the owner-only preview. No API keys or environment variables are needed to run locally.
+The production preview runs at http://localhost:3000/. To serve elsewhere, deploy the contents of out/ at the root of an HTTPS host that serves directory index files. Set NEXT_PUBLIC_SITE_URL to the approved origin without a trailing slash before building. On Vercel this is optional, because the production address is picked up by itself. No API keys or environment variables are needed to run locally.
 
 ## Design and interaction
 

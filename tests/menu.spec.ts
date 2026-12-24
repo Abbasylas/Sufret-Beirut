@@ -337,6 +337,22 @@ test("search points to matches in other groups", async ({ page }) => {
   await page.getByRole("button", { name: "2 more in Drinks" }).click();
   await expect(page.locator(".dish")).toHaveCount(2);
 });
+test("the menu works without any file added after the Next build", async ({
+  page,
+}) => {
+  // Vercel does not publish such files, so none may be needed.
+  const requested: string[] = [];
+  page.on("request", (r) => {
+    if (r.resourceType() === "script") requested.push(r.url());
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/menu/");
+  await page.getByRole("button", { name: "Allergens" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  expect(requested).toEqual([]);
+  expect(errors).toEqual([]);
+});
 test("sunrise once per session and reduced motion", async ({ page }) => {
   await page.addInitScript(() =>
     document.addEventListener("animationstart", (e) => {

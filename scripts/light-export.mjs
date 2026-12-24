@@ -2,7 +2,6 @@
 // only the menu needs hydration. Keep the native intro script and JSON-LD.
 import { build } from "esbuild";
 import { readFile, writeFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 
 const {
   outputFiles: [bundle],
@@ -30,11 +29,11 @@ const {
     ),
   },
 });
-const name =
-  "menu-" +
-  createHash("sha256").update(bundle.contents).digest("hex").slice(0, 12) +
-  ".js";
-await writeFile("out/" + name, bundle.contents);
+// The script goes inside the page. Vercel publishes only the files Next itself
+// listed, so a separate bundle added here returns 404 and no button works.
+const script = bundle.text
+  .replace(/<\/script/gi, "<\\/script")
+  .replace(/<!--/g, "\\x3c!--");
 for (const page of ["", "menu/", "visit/"]) {
   const file = "out/" + page + "index.html";
   let html = await readFile(file, "utf8");
@@ -54,9 +53,10 @@ for (const page of ["", "menu/", "visit/"]) {
   if (page === "menu/") {
     if (!html.includes('id="content"') || !html.includes('class="menu-wrap"'))
       throw Error("Missing menu");
+    if (!html.includes("</body>")) throw Error("Missing body");
     html = html.replace(
-      "</head>",
-      '<script defer src="/' + name + '"></script></head>',
+      "</body>",
+      () => "<script>" + script + "</script></body>",
     );
   }
   await writeFile(file, html);

@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { join } from "node:path";
 import source from "../data/menu.json";
-import diet from "../data/diet.json";
 // Exercise the real static export without depending on a port, DNS or a live map provider.
 test.beforeEach(async ({ page }) => {
   await page.route("**/*", (route) => {
@@ -111,17 +110,15 @@ test("morning shortcut, scrolling and deep links", async ({ page }) => {
   await expect(page.locator("#cold-mezze-hummus")).toBeInViewport();
   await expect(page.locator(".jump")).toHaveCount(0);
 });
-test("gluten and diabetes filters", async ({ page }) => {
+test("gluten filter", async ({ page }) => {
   await page.goto("/menu/");
   const rows = page.locator(".dish");
   const gluten = page.getByRole("button", { name: "Avoid gluten" });
-  const diabetes = page.getByRole("button", { name: "Diabetes" });
   const food = source.menu[0].sections.flatMap((s) => s.items);
   await gluten.click();
   await expect(gluten).toHaveAttribute("aria-pressed", "true");
-  // The breakfast tray lists manakish but carries no tag.
   await expect(rows).toHaveCount(
-    food.filter((i) => !i.allergens.includes("Gluten")).length - 1,
+    food.filter((i) => !i.allergens.includes("Gluten")).length,
   );
   await expect(page.locator(".tags", { hasText: "Gluten" })).toHaveCount(0);
   await expect(page.locator("#hot-mezze-fries .ask")).toBeVisible();
@@ -134,16 +131,9 @@ test("gluten and diabetes filters", async ({ page }) => {
   await expect(page.locator("#beer")).toHaveCount(0);
   await expect(page.locator("#water .ask")).toHaveCount(0);
   await expect(page.locator("#juices .ask")).toHaveCount(1);
-  await gluten.click();
-  await diabetes.click();
-  const shown = await rows.evaluateAll((n) => n.map((x) => x.id));
-  await page.getByRole("button", { name: "Food", exact: true }).click();
-  await expect(page.locator("#desserts")).toHaveCount(0);
-  shown.push(...(await rows.evaluateAll((n) => n.map((x) => x.id))));
-  expect(shown.sort()).toEqual([...diet.diabetes].sort());
   await page.getByRole("button", { name: "Tobacco", exact: true }).click();
   await expect(rows).toHaveCount(11);
-  await expect(diabetes).toHaveCount(0);
+  await expect(gluten).toHaveCount(0);
   await page.getByRole("button", { name: "Food", exact: true }).click();
   await page.getByText("Reset filters and search").click();
   await expect(rows).toHaveCount(76);

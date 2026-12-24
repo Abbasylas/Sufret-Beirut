@@ -41,6 +41,10 @@ export const slug = (name: string) =>
 export const itemId = (category: Category, item: Item) =>
   slug(category.name) + "-" + slug(item.name);
 export const currentMenu = source.source;
+export const GLUTEN = "Gluten";
+// An empty allergen list means "not recorded", except for plain water.
+export const unrecorded = (section: Category, item: Item) =>
+  item.allergens.length === 0 && section.name !== "WATER";
 // Headings for the "All sections" overview. Order inside a heading follows the menu.
 const headings: Record<string, string[]> = {
   "Mezze and salads": [

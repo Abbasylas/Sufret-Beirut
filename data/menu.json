@@ -235,6 +235,7 @@
        "price_usd": 7.0,
        "description": "Fried cauliflower, tarator, garlic, coriander, lemon juice, butter",
        "allergens": [
+        "Milk",
         "Sesame Seeds"
        ]
       },
@@ -363,7 +364,10 @@
        "name": "MHALABIA",
        "price_usd": 8.0,
        "description": "Milk, starch, sugar, pistachios, syrup",
-       "allergens": []
+       "allergens": [
+        "Nuts",
+        "Milk"
+       ]
       },
       {
        "name": "RIZ BI HALIB",
@@ -476,7 +480,12 @@
        "name": "LEBANESE BREAKFAST TRAY (FOR TWO PERSONS)",
        "price_usd": 24.0,
        "description": "Mini manakish zaatar, akkawi, foul moudamas, mousabaha, eggs, cheese, labneh, vegetable platter. Includes a choice of two coffees, or two teas, or two fresh juices.",
-       "allergens": []
+       "allergens": [
+        "Eggs",
+        "Milk",
+        "Sesame Seeds",
+        "Gluten"
+       ]
       },
       {
        "name": "EGGS",
@@ -491,7 +500,8 @@
        "price_usd": 5.5,
        "description": "Eggs, bell pepper, onions, tomatoes, olive oil, butter, parsley",
        "allergens": [
-        "Eggs"
+        "Eggs",
+        "Milk"
        ]
       },
       {
@@ -837,13 +847,17 @@
        "name": "CAFE LATTE",
        "price_usd": 4.0,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Milk"
+       ]
       },
       {
        "name": "CAPPUCCINO",
        "price_usd": 7.0,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Milk"
+       ]
       }
      ]
     },
@@ -854,19 +868,25 @@
        "name": "ALMAZA",
        "price_usd": 5.5,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Gluten"
+       ]
       },
       {
        "name": "ALMAZA LIGHT",
        "price_usd": 5.5,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Gluten"
+       ]
       },
       {
        "name": "LAZIZA (NON - ALCOHOLIC)",
        "price_usd": 4.0,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Gluten"
+       ]
       }
      ]
     },
@@ -1115,13 +1135,17 @@
        "name": "STRAWBERRY MILKSHAKE",
        "price_usd": 8.0,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Milk"
+       ]
       },
       {
        "name": "CHOCOLATE MILKSHAKE",
        "price_usd": 9.0,
        "description": "",
-       "allergens": []
+       "allergens": [
+        "Milk"
+       ]
       }
      ]
     }

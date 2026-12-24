@@ -11,10 +11,11 @@ import {
   itemId,
   currentMenu,
   overview,
+  GLUTEN,
+  unrecorded,
   type Category,
   type Item,
 } from "@/lib/menu";
-import { GLUTEN, contains, suitsDiabetes, unrecorded } from "@/lib/diet";
 function beirutMorning() {
   const hour = Number(
     new Intl.DateTimeFormat("en-GB", {
@@ -259,14 +260,13 @@ export default function Menu() {
   const [ll, setLL] = useState(false);
   const [q, setQ] = useState("");
   const [excluded, setExcluded] = useState<string[]>([]);
-  const [diabetes, setDiabetes] = useState(false);
   const [morning, setMorning] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const map = useRef<HTMLDialogElement>(null);
   const catalogue = useRef<HTMLDivElement>(null);
-  // Tobacco is not food, so dietary filters pause there.
+  // Tobacco is not food, so allergen filters pause there.
   const dietary = group !== 2;
-  const filtering = dietary && (excluded.length > 0 || diabetes);
+  const filtering = dietary && excluded.length > 0;
   const term = q.trim().toLowerCase();
   const sections = useMemo(
     () =>
@@ -277,13 +277,11 @@ export default function Menu() {
             (i) =>
               (!term ||
                 (i.name + " " + i.description).toLowerCase().includes(term)) &&
-              (!dietary ||
-                (!excluded.some((x) => contains(s, i, x)) &&
-                  (!diabetes || suitsDiabetes(s, i)))),
+              (!dietary || !excluded.some((x) => i.allergens.includes(x))),
           ),
         }))
         .filter((s) => s.items.length),
-    [term, group, dietary, excluded, diabetes],
+    [term, group, dietary, excluded],
   );
   const count = sections.reduce((sum, s) => sum + s.items.length, 0);
   useEffect(() => {
@@ -323,7 +321,6 @@ export default function Menu() {
   function clear() {
     setQ("");
     setExcluded([]);
-    setDiabetes(false);
     resetHash();
     search.current?.focus();
   }
@@ -390,16 +387,6 @@ export default function Menu() {
               >
                 {labels.gluten}
               </button>
-              <button
-                className="chip"
-                aria-pressed={diabetes}
-                onClick={() => {
-                  setDiabetes(!diabetes);
-                  resetHash();
-                }}
-              >
-                {labels.diabetes}
-              </button>
               <Exclusions
                 value={excluded}
                 onChange={(a) => {
@@ -442,7 +429,6 @@ export default function Menu() {
           )}
         </div>
         {filtering && excluded.includes(GLUTEN) && <p>{labels.glutenNote}</p>}
-        {filtering && diabetes && <p>{labels.diabetesNote}</p>}
         {filtering && excluded.some((a) => a !== GLUTEN) && (
           <p>{labels.allergenNote}</p>
         )}
@@ -492,9 +478,7 @@ export default function Menu() {
       </dialog>
       <div className="catalogue" ref={catalogue}>
         {sections.map((s) => {
-          const asks = s.items.filter(
-            (i) => filtering && excluded.length > 0 && unrecorded(s, i),
-          );
+          const asks = s.items.filter((i) => filtering && unrecorded(s, i));
           const all = asks.length === s.items.length;
           return (
             <section

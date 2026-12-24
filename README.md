@@ -47,20 +47,23 @@ The five proposed highlights in app/page.tsx reference section and item position
 - [ ] Request the original SVG or transparent high-resolution logo. Replace the 320px Instagram image used for the intro, icon, Open Graph and footer. Confirm the colors and fonts. Obtain original dish images or videos if the owner wants them. No substitute food imagery is included.
 - [ ] Obtain the official story, approval for the proposed headline and closing line, and sign-off for the five featured dishes. Do not reuse social bio copy without permission.
 - [ ] Request Arabic translations for navigation, page copy, metadata, dish names, ingredients and allergen labels. Complete the Arabic dictionary, localize remaining English UI strings, check the Arabic font choice with the owner and test the full Arabic layout and assistive technology. No translated dish names have been invented.
-- [ ] Request a complete ingredient and allergen audit. There are 70 empty descriptions and 78 empty allergen lists. Examples for review include Mhalabia, the breakfast tray and Strawberry ice cream. No entries or tags were inferred from ingredients.
-- [ ] Have the kitchen, and ideally a dietitian, approve data/diet.json and the notes shown with the gluten and diabetes filters. Confirm cross-contact in fryers and on grills, sausage fillers, added sugar in dressings, and what is served with each dish.
+- [ ] Request a complete ingredient and allergen audit. There are 70 empty descriptions and 69 empty allergen lists. Examples for review include Strawberry ice cream, Moccha, Hot chocolate, Iced coffee, the Avocado and Mango peach drinks, eggs in Chocolate custard, and tahini in the hummus fattehs.
+- [ ] Have the kitchen confirm the eleven items tagged from their printed text (see Allergen filters), cross-contact in fryers and on grills, and any gluten in sausages or dressings.
 - [ ] Confirm the Manakish Muhammara ingredients and beverage grouping. The notes mention a spelling discrepancy, but the JSON uses MILKSHAKE. Keep the JSON authoritative until an updated file is approved. Verify the breakfast tray offer, exchange rate, prices, age notices and actual breakfast hours.
 - [ ] Verify daily hours, the pin and the supplied reservation number ending in 184 given the different number in one reel. The bay operator's phone number is excluded. Only enable WhatsApp if the owner confirms that the restaurant accepts it.
 - [ ] Confirm production domain and QR target, update the site origin, check the live map, telephone links, sharing card and performance on actual mobile hardware and hosting. Repeat accessibility, SEO and Lighthouse checks after replacing media.
 
-## Dietary filters
+## Allergen filters
 
-Avoid gluten and Diabetes sit beside Allergens and can be combined with it and with search. They do not apply to Tobacco.
+Avoid gluten is the same setting as the Gluten box in the Allergens dialog, and combines with the other allergens and with search. The filters do not apply to Tobacco. While any allergen is excluded, items with an empty allergen list stay visible but say that no allergens are recorded. Plain water is exempt.
 
-- Avoid gluten is the same setting as the Gluten box in the Allergens dialog. It hides every item tagged Gluten, plus the entries under gluten_not_tagged in data/diet.json. Those are the three beers, which are made from barley, and the breakfast tray, which includes manakish. Their printed tags are unchanged.
-- While any allergen is excluded, items with an empty allergen list stay visible but say that no allergens are recorded. Plain water is exempt.
-- Diabetes shows only the entries under diabetes in data/diet.json. That list was made by reading the printed names and descriptions. It leaves out sweets, sugary drinks, alcohol, molasses and dishes built around bread, rice, grains or potatoes. It is not based on measured carbohydrates. A new or renamed dish stays hidden until its id is added.
-- An id is the section name and item name in lower case with hyphens, as in the item's link. The build stops if an id in data/diet.json no longer matches the menu.
+Eleven items in data/menu.json carry tags that the captured menu lacked. Each was added because the printed name or description names the allergen, or because the drink is defined by it.
+
+- Fried cauliflower with tahini and Shakshouka: Milk (butter)
+- Mhalabia: Nuts, Milk
+- Lebanese breakfast tray: Eggs, Milk, Sesame Seeds, Gluten
+- Cafe latte, Cappuccino, Strawberry milkshake, Chocolate milkshake: Milk
+- Almaza, Almaza light, Laziza: Gluten (barley)
 
 ## Static delivery
 

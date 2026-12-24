@@ -24,6 +24,7 @@ import {
   type Category,
   type Item,
 } from "@/lib/menu";
+import { glideTo, isGliding, stopGlide } from "./glide";
 function beirutMorning() {
   const hour = Number(
     new Intl.DateTimeFormat("en-GB", {
@@ -224,6 +225,14 @@ function Rail({
   useLayoutEffect(() => {
     const nodes = sections.map((s) => document.getElementById(slug(s.name))!);
     function update() {
+      // Light up the chosen tab at once, not every tab along the way.
+      if (isGliding()) {
+        const chosen = sections.findIndex(
+          (s) => slug(s.name) === target.current,
+        );
+        if (chosen >= 0) setActive(chosen);
+        return;
+      }
       const y = (rail.current?.offsetHeight ?? 0) + 24;
       const tops = nodes.map((n) => n.getBoundingClientRect().top);
       let next = 0;
@@ -253,20 +262,31 @@ function Rail({
     };
   }, [sections, target]);
   // Keep the current tab in view without moving the page.
-  useLayoutEffect(() => {
+  function align(behavior: ScrollBehavior) {
     const box = strip.current!;
-    function align() {
-      const current = box.querySelector<HTMLElement>("[aria-current]")!;
-      const outer = box.getBoundingClientRect(),
-        inner = current.getBoundingClientRect();
-      box.scrollLeft +=
-        inner.left + inner.width / 2 - outer.left - outer.width / 2;
-    }
-    align();
-    const observer = new ResizeObserver(align);
-    observer.observe(box);
+    const outer = box.getBoundingClientRect(),
+      inner = box
+        .querySelector<HTMLElement>("[aria-current]")!
+        .getBoundingClientRect();
+    box.scrollBy({
+      left: inner.left + inner.width / 2 - outer.left - outer.width / 2,
+      behavior,
+    });
+  }
+  useLayoutEffect(() => {
+    align(isGliding() ? "smooth" : "auto");
+  }, [selected]);
+  useLayoutEffect(() => {
+    align("auto");
+    let width = strip.current!.clientWidth;
+    const observer = new ResizeObserver(([entry]) => {
+      const next = entry.target.clientWidth;
+      if (next !== width) align("auto");
+      width = next;
+    });
+    observer.observe(strip.current!);
     return () => observer.disconnect();
-  }, [selected, sections]);
+  }, [sections]);
   useLayoutEffect(() => {
     const box = strip.current!;
     function measure() {
@@ -420,8 +440,11 @@ export default function Menu() {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     map.current?.close();
-    go(id);
+    target.current = id;
+    glideTo(document.getElementById(id)!, catalogue.current!, () => go(id));
   }
+  // Searching, filtering or switching group ends a glide in progress.
+  useLayoutEffect(() => stopGlide, [sections]);
   // Links can point into any group. Open the right one before scrolling.
   useEffect(() => {
     function follow() {

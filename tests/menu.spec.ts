@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { join } from "node:path";
 import source from "../data/menu.json";
 // Exercise the real static export without depending on a port, DNS or a live map provider.
@@ -213,6 +213,95 @@ test("links open sections and dishes in any group", async ({ page }) => {
     );
     await expect(page.locator("#" + id)).toBeInViewport();
   }
+});
+// Records scroll position and highlighted tab on every frame.
+async function record(page: Page, taps: string[], gap = 0) {
+  return page.evaluate(
+    async ([ids, wait]) => {
+      const frames: { t: number; y: number; tab: string }[] = [];
+      const begin = performance.now();
+      let on = true;
+      const tick = () => {
+        frames.push({
+          t: performance.now() - begin,
+          y: scrollY,
+          tab: document.querySelector(".strip .selected")!.textContent!,
+        });
+        if (on) requestAnimationFrame(tick);
+      };
+      tick();
+      for (const id of ids) {
+        document.querySelector<HTMLElement>(`.strip a[href="#${id}"]`)!.click();
+        await new Promise((r) => setTimeout(r, wait));
+      }
+      await new Promise((r) => setTimeout(r, 700));
+      on = false;
+      return frames;
+    },
+    [taps, gap] as const,
+  );
+}
+test("a tab glides briefly and lights only its own tab", async ({ page }) => {
+  await page.goto("/menu/");
+  const frames = await record(page, ["manakish"]);
+  const end = frames.at(-1)!.y;
+  const moving = frames.filter((f) => f.y > 0 && f.y !== end);
+  expect(moving.length).toBeGreaterThan(5);
+  // Only the last stretch is travelled, always towards the section.
+  expect(end - moving[0].y).toBeLessThan(816 * 0.41);
+  expect(moving.every((f, i) => !i || f.y >= moving[i - 1].y)).toBe(true);
+  expect(frames.find((f) => f.y === end)!.t).toBeLessThan(600);
+  expect([...new Set(frames.map((f) => f.tab))]).toEqual([
+    "Armashet",
+    "Manakish",
+  ]);
+  await expect(page).toHaveURL(/#manakish$/);
+  await expect(page.locator("#manakish")).toBeFocused();
+});
+test("a quick second tab skips the travel", async ({ page }) => {
+  await page.goto("/menu/");
+  const frames = await record(page, ["desserts", "salads"], 120);
+  expect([...new Set(frames.map((f) => f.tab))]).toEqual([
+    "Armashet",
+    "Desserts",
+    "Salads",
+  ]);
+  const end = frames.at(-1)!.y;
+  const landed = frames.findIndex((f) => f.y === end);
+  expect(frames.slice(landed).every((f) => f.y === end)).toBe(true);
+  expect(frames[landed].t).toBeLessThan(250);
+  await expect(page).toHaveURL(/#salads$/);
+});
+test("scrolling stops a glide and reduced motion skips it", async ({
+  page,
+}) => {
+  await page.goto("/menu/");
+  const [stopped, later] = await page.evaluate(async () => {
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    document.querySelector<HTMLElement>('.strip a[href="#manakish"]')!.click();
+    await wait(80);
+    document.body.dispatchEvent(new WheelEvent("wheel", { bubbles: true }));
+    const y = scrollY;
+    await wait(500);
+    return [y, scrollY];
+  });
+  expect(later).toBe(stopped);
+  // A scrollbar or status bar tap moves the page without any of those events.
+  await page.waitForTimeout(700);
+  const top = await page.evaluate(async () => {
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    document.querySelector<HTMLElement>('.strip a[href="#desserts"]')!.click();
+    await wait(80);
+    window.scrollTo(0, 0);
+    await wait(500);
+    return scrollY;
+  });
+  expect(top).toBe(0);
+  await expect(page.locator(".strip .selected")).toHaveText("Armashet");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/menu/");
+  const frames = await record(page, ["manakish"]);
+  expect(new Set(frames.map((f) => f.y)).size).toBe(2);
 });
 test("mouse arrows reach every tab", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });

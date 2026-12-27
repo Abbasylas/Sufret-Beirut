@@ -5,16 +5,17 @@ export const viewport: Viewport = { themeColor: "#F7F1EA" };
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
   title: {
-    default: "Sufret Beirut | Lebanese restaurant at Zaitunay Bay",
-    template: "%s | Sufret Beirut",
+    default: "Sufret Beirut (design concept, not the official site)",
+    template: "%s | Sufret Beirut (design concept)",
   },
   description:
-    "Explore the Lebanese menu, plan your visit and reserve a table at Sufret Beirut on the waterfront at Zaitunay Bay, Beirut.",
+    "A design concept by Abbas Al Shab, not the official website. Explore the Lebanese menu, plan your visit and reserve a table at Sufret Beirut on the waterfront at Zaitunay Bay, Beirut.",
+  robots: { index: false, follow: false },
   icons: { icon: site.logo },
   openGraph: {
-    title: site.name,
+    title: `${site.name} (design concept, not the official site)`,
     description:
-      "A table to share, by the sea. Explore the menu at Zaitunay Bay, Beirut.",
+      "A design concept by Abbas Al Shab, not the official website. Explore the menu at Zaitunay Bay, Beirut.",
     type: "website",
     images: [site.logo],
   },
@@ -54,6 +55,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#content" className="skip">
           Skip to content
         </a>
+        <p role="note" style={{ margin: 0, padding: "10px 16px", background: "#1b1b1b", color: "#fff", font: "500 14px/1.45 system-ui, sans-serif", textAlign: "center" }}>
+          Design concept by Abbas Al Shab. Not the official Sufret Beirut website.
+          Prices, hours and details may be wrong.
+        </p>
         {children}
       </body>
     </html>
